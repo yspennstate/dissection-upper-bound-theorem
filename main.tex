@@ -1,0 +1,460 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[An upper bound theorem for dissections]{An upper bound theorem for dissections of convex polytopes}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{52B05, 52B11, 52C22}
+\keywords{dissection, triangulation, upper bound theorem, $h$-vector, cyclic polytope}
+
+\begin{abstract}
+A dissection of a convex $d$-polytope is a set of $d$-simplices spanned by its vertices, with disjoint interiors, whose
+union is the polytope; unlike a triangulation, two of its simplices need not meet in a common face. De Loera, Santos and
+Takeuchi proved that a dissection of a $3$-polytope with $n$ vertices has at most $\binom{n-2}{2}$ simplices and asked
+for the correct upper bound in dimension $d\ge4$. We show that for $d\ge3$ and $n\ge d+2$ a dissection has at most
+$N_{d+1}(n)-(n-d)$ simplices, where $N_{d+1}(n)$ is the number of facets of the cyclic $(d+1)$-polytope with $n$
+vertices, and that this bound is attained. For triangulations a bound of this form also follows from a theorem of
+Adiprasito and Sanyal on simplicial balls, given the generalized lower bound inequalities for the boundary sphere; the
+proof here is a generating-function identity that does not use face-to-face intersections.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $P\subseteq\R^d$ be a convex $d$-polytope with vertex set $V=\{p_1,\dots,p_n\}$. A \emph{dissection} of $P$ is a
+finite set $\cD$ of $d$-simplices, each the convex hull of $d+1$ points of $V$, whose interiors are pairwise disjoint and
+whose union is $P$. Its \emph{size} is $|\cD|$. A triangulation is a dissection in which any two simplices meet in a
+common face; in a general dissection a face of one simplex may meet a face of another improperly, and the regions where
+this happens can even be nonconvex~\cite[Proposition~3.4]{DLST}.
+
+De Loera, Santos and Takeuchi studied the extremal sizes of dissections~\cite{DLST}. For a $3$-polytope with $n$ vertices
+they showed that every dissection has at most $\binom{n-2}{2}$ simplices~\cite[Proposition~3.2]{DLST}, by turning the
+dissection into a triangulated ball and applying the upper bound theorem for spheres, and they noted that this argument
+does not extend to higher dimensions. They asked~\cite[Open Problem~3.3]{DLST}: \emph{what is the correct upper bound
+theorem for dissections of $d$-dimensional polytopes with $d\ge4$?}
+
+Dey and Pach~\cite[Theorem~2.1]{DP} showed that $n$ points in $\R^d$ span at most $O(n^{\lceil d/2\rceil})$
+$d$-simplices with pairwise disjoint interiors, and that this order of growth is attained; the question
+of~\cite{DLST} asks for the exact maximum for dissections of a convex polytope. For triangulations a bound of the
+exact form is available. Adiprasito and Sanyal~\cite[Question~3.4 and Theorem~3.5]{AS} bound the face
+numbers of a simplicial ball in terms of its numbers of interior and boundary vertices, assuming the generalized lower
+bound conjecture of McMullen and Walkup~\cite{MW} for its boundary, and show that the bounds are attained. A
+triangulation $T$ of $P$ is a simplicial $d$-ball with $m=0$ interior vertices and $n$ boundary vertices, and its number
+of $d$-simplices is $\sum_k h_k(T,\partial T)$. With $D=d+1$, their bounds are $\binom{n-D+k-1}{k}$ for $2\le k\le
+D/2$ and $\binom{n-1-k}{D-k}$ for $D/2<k\le D$, while $h_0=h_1=0$; writing the second range with $i=D-k$, the sum is
+$2\sum_{0\le i<D/2}\binom{n-D-1+i}{i}$, plus $\binom{n-D-1+D/2}{D/2}$ when $D$ is even, minus $1+(n-D)$, which is
+$N_D(n)-(n-d)$ in the notation below. The boundary $\partial T$ is a triangulation of $\partial P$ but need not be the
+boundary of a simplicial polytope, so this route needs the generalized lower bound inequalities for $\partial T$. A
+dissection is not a simplicial complex, and the face-number methods for balls do not apply to it directly; the proof
+below needs these inequalities only for one triangulation of $\partial P$ that we choose to be polytopal.
+
+For $D\ge 2$ and $n\ge D$ put
+\begin{equation}\label{eq:N}
+N_D(n)=\begin{cases}2\binom{n-k-1}{k}, & D=2k+1,\\[2pt] \binom{n-k-1}{k}+2\binom{n-k-1}{k-1}, & D=2k.\end{cases}
+\end{equation}
+This is the number of facets of the cyclic $D$-polytope with $n$ vertices (Lemma~\ref{lem:facets}); for $D=4$ it is
+$n(n-3)/2$, which appears in~\cite[proof of Proposition~3.2]{DLST} as $(n+1)(n-2)/2$ for $n+1$ vertices.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$ and $n\ge d+2$, and let $P$ be a convex $d$-polytope with $n$ vertices. Every dissection $\cD$ of $P$
+satisfies
+\[
+|\cD|\le N_{d+1}(n)-(n-d).
+\]
+For every such $d$ and $n$ there is a convex $d$-polytope with $n$ vertices and a triangulation of size
+$N_{d+1}(n)-(n-d)$.
+\end{theorem}
+
+For $d=3$ the bound is $n(n-3)/2-(n-3)=\binom{n-2}{2}$, the bound of~\cite{DLST}; for $d=4$ it is $(n-4)^2$. So the
+maximal size of a dissection is the same as the maximal size of a triangulation, and Theorem~\ref{thm:main} answers
+Open Problem~3.3 of~\cite{DLST} for the upper bound in terms of $d$ and $n$.
+
+The upper bound comes from a finer statement. Let $B$ be any triangulation of the boundary $\partial P$ whose vertices are
+the vertices of $P$; it need not be related to $\cD$. Write $h_0(B),\dots,h_d(B)$ for its $h$-vector
+(Section~\ref{sec:setup}).
+
+\begin{theorem}\label{thm:identity}
+Let $P$ be a convex $d$-polytope with $n\ge d+1$ vertices, $d\ge2$, let $\cD$ be a dissection of $P$ and $B$ a
+triangulation of $\partial P$ with vertex set $V$. Then
+\[
+|\cD|=N_{d+1}(n)-h_{\lfloor d/2\rfloor}(B)-\Delta,
+\]
+where $\Delta\ge0$ is the quantity $L(E)$ of Section~\ref{sec:identity}. In particular $|\cD|\le
+N_{d+1}(n)-h_{\lfloor d/2\rfloor}(B)$.
+\end{theorem}
+
+Theorem~\ref{thm:main} follows by choosing $B$ to be the boundary complex of a simplicial polytope with the same vertex
+set, so that Stanley's theorem gives $h_{\lfloor d/2\rfloor}(B)\ge h_1(B)=n-d$ (Section~\ref{sec:main}). The proof of
+Theorem~\ref{thm:identity} lifts $P$ to a cone in $\R^{d+1}$, adds exterior cones over $B$ to obtain a complete fan of
+simplicial cones that need not meet face to face, and sorts all $2^n$ subsets of $V$ by the cone that a generic
+perturbation of their weighted sum enters. Read through the substitution $x=t/(1-t)$ that defines $h$-vectors, this
+partition gives an identity of power series (Proposition~\ref{prop:identity}) whose low-degree part is the theorem.
+Section~\ref{sec:attain} gives the polytope of Theorem~\ref{thm:main}, a central projection of a cyclic polytope, and
+Section~\ref{sec:checks} reports computations for $d=4$.
+
+\section{Setup}\label{sec:setup}
+
+Throughout, $P\subseteq\R^d$ is a convex $d$-polytope with vertices $p_1,\dots,p_n$, $D=d+1$, and $[n]$ denotes the set of labels $1,\dots,n$.
+For a simplex or face we identify it with its set of vertex labels when convenient.
+
+\emph{The $h$-vector.} Let $B$ be a triangulation of $\partial P$ whose vertex set is $V$, so $B$ is a simplicial
+$(d-1)$-sphere. Let $f_{i-1}(B)$ be its number of $(i-1)$-dimensional faces, with $f_{-1}=1$ for the empty face, and
+$F_B(x)=\sum_{i=0}^{d}f_{i-1}(B)x^i$. Its $h$-polynomial is
+\[
+h_B(t)=\sum_{i=0}^{d}h_i(B)t^i=(1-t)^dF_B\!\left(\frac{t}{1-t}\right),
+\]
+so $h_0(B)=1$ and $h_1(B)=f_0(B)-d=n-d$.
+
+\emph{The transform.} For a polynomial $F(x)$ and an integer $m$ let $\Phi_m F(t)=(1-t)^mF(t/(1-t))$, a formal power
+series in $t$. It is linear in $F$, and
+\begin{equation}\label{eq:transform}
+\Phi_m\bigl(x^a(1+x)^b\bigr)=t^a(1-t)^{m-a-b}.
+\end{equation}
+
+\emph{The functional $L$.} For a formal power series $G(t)=\sum_{i\ge0}g_it^i$ let
+\[
+L(G)=\sum_{0\le i<D/2}g_i+\tfrac12\,g_{D/2},
+\]
+where the last term is present only when $D$ is even. Then $L(t^r+t^{D-r})=1$ for $0\le r\le D$.
+
+\section{A fan of cones}\label{sec:fan}
+
+Put $v_i=(p_i,1)\in\R^D$ and $K=\cone(v_1,\dots,v_n)$. Fix $b$ in the interior of $P$ and put $u=-(b,1)$; then $-u$ lies
+in the interior of $K$. For a simplex $S\in\cD$ let $C_S=\cone(v_i:i\in S)$, and for a maximal face $H$ of $B$ (a
+$(d-1)$-simplex) let $E_H=\cone(\{u\}\cup\{v_i:i\in H\})$. Let $\cC$ be the set of all these cones.
+
+\begin{lemma}\label{lem:fan}
+The cones in $\cC$ are $D$-dimensional simplicial cones with pairwise disjoint interiors, and their union is $\R^D$.
+\end{lemma}
+
+\begin{proof}
+The cones $C_S$ are the cones over the simplices of $\cD$, so they are $D$-dimensional, simplicial, have disjoint
+interiors and cover $K$. For a maximal face $H$ of $B$ let $\ell$ be a linear form with $\ell\ge0$ on $K$ that vanishes
+on the cone over the facet of $P$ containing $H$. Since $-u$ is interior to $K$, $\ell(u)<0$. Hence $u$ is not in the
+span of $\{v_i:i\in H\}$, so $E_H$ is $D$-dimensional and simplicial, and for $w\in\cone(v_i:i\in H)$ and $\lambda\ge0$
+we have $\ell(w+\lambda u)=\lambda\ell(u)\le0$, so $E_H$ misses the interior of $K$.
+
+Let $z\notin\operatorname{int}K$. Since $-u$ is interior to $K$, $z-\lambda u\in K$ for large $\lambda$; let
+$\lambda_0\ge0$ be the least such $\lambda$. Then $w=z-\lambda_0u$ lies on $\partial K$, which is the cone over $\partial
+P$, so $w\in\cone(v_i:i\in H)$ for some maximal face $H$ of $B$, and $z=w+\lambda_0u\in E_H$. Thus the cones cover
+$\R^D$.
+
+If $z$ is interior to $E_H$, write $z=w+\lambda u$ with $\lambda>0$ and $w$ in the relative interior of
+$\cone(v_i:i\in H)$. For $0\le\mu<\lambda$ we have $\ell(z-\mu u)=(\lambda-\mu)\ell(u)<0$, so $z-\mu u\notin K$; hence
+$\lambda=\lambda_0$ and $w=z-\lambda_0u$ are determined by $z$. The relative interiors of the cones over distinct faces
+of $B$ are disjoint, so $z$ is interior to no other $E_{H'}$. Finally $E_H$ misses $\operatorname{int}K\supseteq
+\operatorname{int}C_S$.
+\end{proof}
+
+For a cone $C\in\cC$ call its generators $v_i$ the \emph{labelled} generators and write $\lambda(C)\subseteq[n]$ for their
+labels; $|\lambda(C)|=D$ for $C=C_S$ and $|\lambda(C)|=d$ for $C=E_H$, whose remaining generator is $u$. Every point $z$
+has unique coordinates in the basis of generators of $C$, and $z$ is interior to $C$ if and only if all of them are
+positive.
+
+Choose $W$ in the interior of $K$ outside every linear hyperplane spanned by a facet of a cone in $\cC$, and let
+$\beta_g(C)$ denote the coordinate of $W$ at the generator $g$ of $C$; all are nonzero. Fix weights $w_1,\dots,w_n>0$ and
+for $A\subseteq[n]$ put $q_A=\sum_{i\in A}w_iv_i$, with $q_\varnothing=0$.
+
+\begin{lemma}\label{lem:generic}
+There is $\epsilon>0$ such that $\epsilon|\beta_{v_i}(C)|<w_i$ for every $C$ and $i\in\lambda(C)$, and such that for
+every $A\subseteq[n]$ and $s\in\{1,-1\}$ the point $q_A+\epsilon sW$ is interior to exactly one cone $C(A,s)\in\cC$.
+\end{lemma}
+
+\begin{proof}
+For each of the finitely many facet hyperplanes $\Pi=\{\ell_\Pi=0\}$, $\ell_\Pi(W)\ne0$, so $q_A+\tau sW\in\Pi$ for at
+most one $\tau$. Take $\epsilon$ smaller than every positive such $\tau$ and than every $w_i/|\beta_{v_i}(C)|$. Then
+$q_A+\epsilon sW$ lies on no facet hyperplane. By Lemma~\ref{lem:fan} it lies in some cone, hence in its interior, and
+interiors are disjoint.
+\end{proof}
+
+\section{The partition of subsets and the identity}\label{sec:identity}
+
+Fix $s$ and a cone $C$. For $A$ with $C(A,s)=C$ write $J=A\setminus\lambda(C)$ and $T=A\cap\lambda(C)$. Let $\alpha_g(J)$
+be the coordinates of $q_J$ in the basis of $C$. Adding $w_iv_i$ for $i\in T$ changes only the coordinate at $v_i$, so
+the coordinates of $q_A+\epsilon sW$ are
+\[
+\alpha_{v_i}(J)+w_i[i\in T]+\epsilon s\beta_{v_i}(C)\quad(i\in\lambda(C)),\qquad \alpha_u(J)+\epsilon s\beta_u(C)
+\]
+(the second only when $C=E_H$; no subset contains a label of $u$). For fixed $C$, $s$ and $J$ the positivity of these
+numbers is decided label by label. A label $i$ with $\alpha_{v_i}(J)+\epsilon s\beta_{v_i}(C)>0$ is \emph{free}; a label
+with $\alpha_{v_i}(J)+\epsilon s\beta_{v_i}(C)\le0<\alpha_{v_i}(J)+w_i+\epsilon s\beta_{v_i}(C)$ is \emph{required};
+if some label is neither, or the coordinate at $u$ is not positive, no $T$ works. Hence the subsets $A$ with
+$C(A,s)=C$ and $A\setminus\lambda(C)=J$ form either the empty set or the interval $\{J\cup T: R\subseteq
+T\subseteq\lambda(C)\}$, where $R$ is the set of required labels. With $j=|J|$, $r=|R|$ and $\rho=|\lambda(C)|$ its
+generating polynomial is
+\begin{equation}\label{eq:class}
+\sum_{R\subseteq T\subseteq\lambda(C)}x^{j+|T|}=x^{j+r}(1+x)^{\rho-r}.
+\end{equation}
+By Lemma~\ref{lem:generic} every subset lies in exactly one such class, so for each $s$ the polynomials~\eqref{eq:class}
+over all nonempty classes add up to $(1+x)^n$.
+
+\emph{Classes with $J=\varnothing$.} Then $\alpha=0$. For $C=C_S$ the class is never empty: the required labels are
+those with $s\beta_{v_i}(C_S)<0$, and $w_i+\epsilon s\beta_{v_i}>0$ by the choice of $\epsilon$. Writing $r_S$ for the
+number of negative coordinates of $W$ in the basis of $C_S$, the class has $r=r_S$ for $s=1$ and $r=D-r_S$ for $s=-1$.
+For $C=E_H$, with $\ell$ as in the proof of Lemma~\ref{lem:fan}, $\ell(W)=\beta_u(E_H)\ell(u)$, and $\ell(W)>0$,
+$\ell(u)<0$, so $\beta_u(E_H)<0$. Thus the class is empty for $s=1$ and nonempty for $s=-1$, with required labels
+$R_H=\{i\in H:\beta_{v_i}(E_H)>0\}$; write $r_H=|R_H|$.
+
+\begin{lemma}\label{lem:h}
+$\sum_H t^{r_H}=h_B(t)$, the sum over the maximal faces of $B$. Moreover $h_i(B)=h_{d-i}(B)$ (the Dehn--Sommerville relations, reproved here).
+\end{lemma}
+
+\begin{proof}
+Let $\pi\colon\R^D\to\R^d$, $\pi(x,z)=x-zb$. Then $\pi(u)=0$ and $\pi(v_i)=p_i-b$, so the cones
+$\Sigma_H=\cone(p_i-b:i\in H)$ form the complete simplicial fan in $\R^d$ over $B$ from $b$, in which any two cones meet
+in a common face. Applying $\pi$ to $W=\beta_u u+\sum_{i\in H}\beta_{v_i}v_i$ shows that the coordinates of
+$y=\pi(W)$ in the basis of $\Sigma_H$ are the numbers $\beta_{v_i}(E_H)$, all nonzero, so $y$ lies on no linear hyperplane spanned by a facet of a cone $\Sigma_H$. For a face $F$ of $B$,
+including $\varnothing$, put $x_F=\sum_{i\in F}(p_i-b)$, a point of the relative interior of $\Sigma_F$. As in
+Lemma~\ref{lem:generic}, there is $\delta>0$, with $\delta|y_i|<1$ for all coordinates, such that for every $F$ the points
+$x_F-\tau y$, $0<\tau\le\delta$, lie in the interior of one and the same maximal cone $\Sigma_H$. Letting $\tau\to0$
+gives $x_F\in\Sigma_H$; since the fan is face to face and $x_F$ is in the relative interior of $\Sigma_F$, $\Sigma_F$ is a
+face of $\Sigma_H$, that is, $F\subseteq H$. Conversely, for $F\subseteq H$ the coordinates of $x_F-\delta y$ in the
+basis of $\Sigma_H$ are $[i\in F]-\delta y_i$, all positive exactly when $R_H\subseteq F$. Hence the pairs $(H,F)$ with $R_H\subseteq F\subseteq H$ list each face once,
+and $F_B(x)=\sum_Hx^{r_H}(1+x)^{d-r_H}$. Applying $\Phi_d$ and~\eqref{eq:transform} gives $h_B(t)=\sum_Ht^{r_H}$. The
+same argument with $-y$ in place of $y$ gives $h_B(t)=\sum_Ht^{d-r_H}=t^dh_B(1/t)$.
+\end{proof}
+
+\begin{proposition}\label{prop:identity}
+There is a power series $E(t)$ with nonnegative coefficients such that
+\[
+2(1-t)^{D-n}=\sum_{S\in\cD}\bigl(t^{r_S}+t^{D-r_S}\bigr)+(1-t)h_B(t)+E(t).
+\]
+\end{proposition}
+
+\begin{proof}
+Apply $\Phi_D$ to the two partitions of $(1+x)^n$. The left side gives $2(1-t)^{D-n}$. By~\eqref{eq:transform} a
+class~\eqref{eq:class} gives $t^{j+r}(1-t)^{D-\rho-j}$. The classes with $j=0$ give $t^{r_S}+t^{D-r_S}$ for each $S$ and,
+for each $H$, $t^{r_H}(1-t)$, which add to $(1-t)h_B(t)$ by Lemma~\ref{lem:h}. For $j\ge1$ the exponent $D-\rho-j$ is $-j$
+or $1-j$, so it is at most $0$ and $t^{j+r}(1-t)^{D-p-j}$ has nonnegative coefficients; $E(t)$ is their sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:identity}]
+Apply $L$ to Proposition~\ref{prop:identity}. Each $S$ contributes $1$. The coefficients of $(1-t)h_B(t)$ are
+$h_i-h_{i-1}$ ($h_{-1}=h_{D}=0$). If $D=2k+1$ the coefficients of degree at most $k$ add to $h_k$; if $D=2k$ those of
+degree at most $k-1$ add to $h_{k-1}$, and the coefficient $h_k-h_{k-1}$ of degree $k$ vanishes by Lemma~\ref{lem:h}. In
+both cases $L((1-t)h_B)=h_{\lfloor d/2\rfloor}(B)$. Put $\Delta=L(E)\ge0$. Finally the coefficient of $t^i$ in
+$(1-t)^{D-n}$ is $\binom{n-D-1+i}{i}$ for $n>D$, and $\sum_{i=0}^{k}\binom{n-D-1+i}{i}=\binom{n-D+k}{k}$. For $D=2k+1$
+this gives $2L((1-t)^{D-n})=2\binom{n-k-1}{k}$; for $D=2k$ it gives
+$2\binom{n-k-1}{k-1}+\binom{n-k-1}{k}$, since the coefficient of degree $k$ is $\binom{n-k-1}{k}$. For $n=D$ both sides
+equal $2$. This is $N_D(n)$ in each case.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+\emph{The upper bound.} Choose generic heights and let $B$ be the triangulation of $\partial P$ obtained by pushing each
+vertex $p_i$ (with an interior point at the origin) to $p_i/(1+\delta a_i)$ for small $\delta>0$ and generic $a_i$: for
+small $\delta$ every point stays a vertex, because each $p_i$ is strictly extreme, and on each facet of $P$ the new
+facets are the lower faces of the facet's vertices lifted to the heights $a_i$, which for generic heights form a
+triangulation of that facet using all its vertices. So the new polytope is simplicial and its boundary complex
+triangulates $\partial P$ with vertex set $V$. Thus $B$ is the boundary complex of a simplicial $d$-polytope with $n$ vertices. By
+Stanley's theorem~\cite{Stanley} (the necessity part of the $g$-theorem, which is part (a) of the generalized lower bound
+conjecture of McMullen and Walkup; see~\cite[Introduction]{MN}), which is stated for rational simplicial polytopes and
+applies here because a small perturbation of the vertices makes them rational without changing the face lattice, on
+which the $h$-vector depends, $h_0(B)\le h_1(B)\le\dots\le h_{\lfloor d/2\rfloor}(B)$.
+Hence $h_{\lfloor d/2\rfloor}(B)\ge h_1(B)=n-d$, and Theorem~\ref{thm:identity} gives the bound.
+
+\emph{Attainment} is Proposition~\ref{prop:attain} below.
+
+\section{A polytope attaining the bound}\label{sec:attain}
+
+Let $x(\mu)=(\mu,\mu^2,\dots,\mu^D)\in\R^D$ and let $Q$ be the cyclic polytope with vertices $x(1),\dots,x(n)$,
+$n\ge D+1$. An affine form on $\R^D$ restricted to the curve $x$ is a polynomial in $\mu$ of degree at most $D$, and the
+affine form vanishing at the $D$ affinely independent points $x(i)$, $i\in S$, restricts to a nonzero multiple of
+$\prod_{i\in S}(\mu-i)$. Hence a $D$-set $S$ of labels spans a facet of $Q$ if and only if $\prod_{i\in S}(j-i)$ has the
+same sign for all labels $j\notin S$.
+
+\begin{lemma}\label{lem:facets}
+The cyclic polytope $Q$ is simplicial and has $N_D(n)$ facets.
+\end{lemma}
+
+\begin{proof}
+Every facet is spanned by $D$ vertices, since any $D+1$ points of the curve are affinely independent. For a label
+$j\notin S$ the sign of $\prod_{i\in S}(j-i)$ is $(-1)^{|\{i\in S:i>j\}|}$, so the condition is that between two
+consecutive labels outside $S$ there is an even number of labels of $S$. If $D=2k$, the elements of $S$ then split into
+$k$ disjoint pairs of cyclically consecutive labels in the cycle $1,2,\dots,n,1$, and each such choice satisfies the
+condition. If $D=2k+1$, either $1\in S$ and $S\setminus\{1\}$ splits into $k$ disjoint consecutive pairs in the path
+$2,\dots,n$, or $n\in S$ and $S\setminus\{n\}$ splits into $k$ such pairs in the path $1,\dots,n-1$; these are the
+cases in which the first, respectively the last, run of labels of $S$ has odd length, and exactly one of the two runs is
+odd because $|S|$ is odd and every run between two labels outside $S$ is even. The number of ways to choose $k$ disjoint
+consecutive pairs in a path of $N$ labels is $\binom{N-k}{k}$: delete the second label of each pair. In the cycle, the
+choices that avoid the pair $\{n,1\}$ number $\binom{n-k}{k}$ and those that use it number $\binom{n-k-1}{k-1}$. So the
+number of facets is $\binom{n-k}{k}+\binom{n-k-1}{k-1}=\binom{n-k-1}{k}+2\binom{n-k-1}{k-1}$ for $D=2k$ and
+$2\binom{n-k-1}{k}$ for $D=2k+1$, which is $N_D(n)$.
+\end{proof}
+
+Let $F=\{1,\dots,D-2\}$ and $g(\mu)=\prod_{i\in F}(\mu-i)$, which is positive at every label outside $F$. A facet
+containing $F$ is $F\cup\{a,b\}$ with $a<b$ in $\{D-1,\dots,n\}$, and $g(j)(j-a)(j-b)$ has constant sign at the labels
+$j\notin F\cup\{a,b\}$ exactly when $a,b$ are consecutive, which gives $n-D+1=n-d$ facets, or when $\{a,b\}=\{D-1,n\}$.
+
+Let $o$ be the barycentre of $x(1),\dots,x(D-2)$ moved by $-\eta e_D$, for small rational $\eta>0$. The affine form
+of the facet $F\cup\{a,b\}$, normalized to be positive on $Q$, restricts to $g(\mu)(\mu-a)(\mu-b)$ when $a,b$ are
+consecutive and to $-g(\mu)(\mu-a)(\mu-b)$ for $\{D-1,n\}$, so its coefficient of $\mu^D$ is $+1$ in the first case
+and $-1$ in the second. It vanishes at the barycentre, so its value at $o$ is $-\eta$ in the first case and $+\eta$ in
+the second. Every other facet form is positive at the barycentre, hence at $o$ for small $\eta$. So $o$ lies outside
+$Q$ and sees exactly the $n-d$ facets $F\cup\{a,b\}$ with consecutive $a,b$.
+
+Let $\phi$ be the affine form on $\R^D$ whose restriction to the curve is $g(\mu)(\mu^2+1)$, and $\Lambda=\phi-\phi(o)$.
+Then $\phi(o)=-\eta$, and $\Lambda(x(j))=g(j)(j^2+1)+\eta>0$ for every label $j$, since $g\ge0$ at the labels. Central
+projection from $o$ onto the hyperplane $\{\Lambda=1\}$ sends $x(j)$ to $o+(x(j)-o)/\Lambda(x(j))$.
+
+\begin{proposition}\label{prop:attain}
+The image $P'$ of $Q$ under this projection is a convex $d$-polytope whose vertices are the $n$ images of
+$x(1),\dots,x(n)$, and the images of the facets of $Q$ not visible from $o$ form a triangulation of $P'$ with
+$N_D(n)-(n-d)$ simplices.
+\end{proposition}
+
+\begin{proof}
+Every ray from $o$ that meets the interior of $Q$ enters through a visible facet and leaves through an invisible one, so
+the images of the invisible facets cover $P'$, have disjoint interiors, and are simplices because $Q$ is simplicial; two
+of them meet in the image of a common face. By Lemma~\ref{lem:facets} their number is $N_D(n)-(n-d)$. Each vertex
+$x(j)$ lies on a visible facet and on an invisible one: it lies on a ridge obtained from a visible facet
+$F\cup\{a,b\}$ by dropping a vertex of $F$ other than $j$ (possible since $|F|=d-1\ge2$), and the other facet through
+that ridge does not contain $F$, so it is invisible. To see that the image of $x(j)$ is a vertex of $P'$, take a positive
+combination of the inward forms of the facets through $x(j)$ that vanishes at $o$ (possible because their values at
+$o$ have both signs); it vanishes on the ray from $o$ through $x(j)$ and is positive on the rest of $Q$, so after
+division by $\Lambda$ it exposes the image of $x(j)$ alone.
+\end{proof}
+
+\begin{remark}
+For $d=3$ the construction gives $\binom{n-2}{2}$, so the bound of~\cite[Proposition~3.2]{DLST} is attained. Since the
+maximum over triangulations is attained, Theorem~\ref{thm:main} says that allowing improper intersections does not
+increase the largest possible size for given $d$ and $n$. For a fixed polytope it can: \cite{DLST} give $3$-polytopes
+whose largest dissection is larger than their largest triangulation.
+\end{remark}
+
+\section{Computations for $d=4$}\label{sec:checks}
+
+The following checks are not part of the proofs. In exact rational arithmetic, for $D=5$, $n=7,\dots,12$ and
+$\eta\in\{1/2,1/10,1/100,1/1000\}$, the facets of $Q$ split into $(n-4)^2$ invisible and $n-4$ visible facets, and every
+vertex lies on facets of both kinds.
+
+We also searched for large dissections by integer programming over all $4$-simplices spanned by the vertices. Whether two
+simplices have disjoint interiors is decided exactly, by searching for a weakly separating hyperplane through four of
+their vertices with integer determinants. The optimum is computed by a floating-point solver, and the volume and pairwise
+disjointness of the returned dissection are then checked exactly. For $P'$ with $n=7$ and $n=8$ and $\eta=1/2$ the
+returned dissections have $9$ and $16$ simplices, which is largest possible by Theorem~\ref{thm:main}. On the cyclic
+$4$-polytope and on random $4$-polytopes with vertices on a paraboloid, $n=7,8,9$, the largest dissections returned are
+strictly smaller than $(n-4)^2$. For the cyclic $4$-polytope, whose boundary has $h_2=\binom{n-3}{2}$,
+Theorem~\ref{thm:identity} gives the sharper bound $N_5(n)-\binom{n-3}{2}=\binom{n-3}{2}$, that is $6$, $10$ and $15$, and
+the returned dissections have exactly these sizes, so they are largest possible. The scripts and their outputs are in the
+repository~\cite{Repo}.
+
+\section*{Code and data availability}
+No proof depends on a computation. The repository
+\url{https://github.com/yspennstate/dissection-upper-bound-theorem} holds the source of this paper and the scripts of
+Section~\ref{sec:checks}, with their outputs: \texttt{exact\_cells.py} (Python~3, standard library only) counts the
+visible and invisible facets of the cyclic polytope in exact rational arithmetic; \texttt{exact\_ilp.py} and
+\texttt{maxdiss\_exact.py} (with NumPy and SciPy) search for large dissections, deciding disjointness of interiors and
+checking volumes in exact integer arithmetic. The Math Brain record of the work is described in~\cite{MathBrainPaper}
+and~\cite{MathBrainRepo}.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This work is part of a broader research project on the use of AI systems in mathematics. On 24 November 2026 a Codex
+agent (OpenAI, model gpt-6.2-astra), given Open Problem~3.3 of~\cite{DLST} in a written brief among other problems,
+proposed the identity of Proposition~\ref{prop:identity}, the bound of Theorem~\ref{thm:identity}, the construction of
+Section~\ref{sec:attain}, and small exact checks. Its output was treated as a draft. In December 2026 Claude Opus~5.5
+agents (Anthropic), working in Claude Code, read each step against the sources, wrote the proofs out in full, searched
+the literature and the papers citing~\cite{DLST}, wrote independent scripts for the computations of
+Section~\ref{sec:checks}, and wrote the paper; a separate Claude agent then refereed it. The argument rests on the
+generalized lower bound conjecture of McMullen and Walkup~\cite{MW} and Stanley's theorem~\cite{Stanley}, the work of Adiprasito and
+Sanyal on balls~\cite{AS}, and the question and the three-dimensional theorem of De Loera, Santos and
+Takeuchi~\cite{DLST}. The new parts are Proposition~\ref{prop:identity} and Theorem~\ref{thm:identity}, which extend
+the bound from triangulations to dissections. The author chose the line of problems and directed the work, and is
+responsible for every mathematical claim in the paper, for any remaining error, and for decisions concerning its
+dissemination.
+
+\appendix
+\section{Table of symbols}
+\begin{center}
+\begin{tabular}{p{0.2\linewidth}p{0.72\linewidth}}
+\toprule
+$P$, $V$, $n$, $d$ & the polytope, its vertex set, number of vertices, dimension\\
+$D$ & $d+1$\\
+$\cD$, $|\cD|$ & a dissection and its size\\
+$B$, $h_i(B)$, $h_B(t)$ & a triangulation of $\partial P$ on $V$, its $h$-vector and $h$-polynomial\\
+$N_D(n)$ & the number~\eqref{eq:N}, facets of the cyclic $D$-polytope with $n$ vertices\\
+$v_i$, $K$, $u$, $b$ & lifted vertices, their cone, the exterior apex $-(b,1)$, an interior point of $P$\\
+$C_S$, $E_H$, $\cC$ & cones over simplices of $\cD$, exterior cones over facets of $B$, all of them\\
+$\lambda(C)$ & labels of the generators $v_i$ of a cone $C$\\
+$W$, $\beta_g(C)$, $\epsilon$ & generic direction, its coordinates in the basis of $C$, perturbation size\\
+$q_A$, $w_i$ & weighted sum of the lifted vertices in $A$, the weights\\
+$J$, $T$, $R$, $j$, $r$, $p$ & outside labels, inside labels, required labels, and their numbers; $\rho=|\lambda(C)|$\\
+$r_S$, $r_H$ & numbers of negative (resp.\ positive) coordinates of $W$ in $C_S$ (resp.\ of $\pi(W)$ in $\Sigma_H$)\\
+$\Phi_m$, $L$, $E(t)$, $\Delta$ & the transform, the low-degree functional, the remainder series, $L(E)$\\
+$x(\mu)$, $Q$, $o$, $\eta$, $\Lambda$, $P'$ & moment curve, cyclic polytope, viewpoint, its offset, section form,
+projected polytope\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{AS} K.~A.~Adiprasito and R.~Sanyal, \emph{Relative Stanley--Reisner theory and upper bound theorems for
+Minkowski sums}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{124} (2016), 99--163,
+\url{https://doi.org/10.1007/s10240-016-0083-7}.
+\bibitem{DLST} J.~A.~De Loera, F.~Santos and F.~Takeuchi, \emph{Extremal properties for dissections of convex
+3-polytopes}, SIAM J. Discrete Math. \textbf{14} (2001), 143--161, \url{https://doi.org/10.1137/S0895480199366238};
+preprint \arxiv{math/0012169}.
+\bibitem{MW} P.~McMullen and D.~W.~Walkup, \emph{A generalized lower-bound conjecture for simplicial polytopes},
+Mathematika \textbf{18} (1971), 264--273, \url{https://doi.org/10.1112/S0025579300005520}.
+\bibitem{DP} T.~K.~Dey and J.~Pach, \emph{Extremal problems for geometric hypergraphs}, Discrete Comput. Geom.
+\textbf{19} (1998), 473--484, \url{https://doi.org/10.1007/PL00009365}.
+\bibitem{MN} S.~Murai and E.~Nevo, \emph{On the generalized lower bound conjecture for polytopes and spheres}, Acta Math.
+\textbf{210} (2013), 185--202, \url{https://doi.org/10.1007/s11511-013-0093-y}; preprint \arxiv{1203.1720}.
+\bibitem{Stanley} R.~P.~Stanley, \emph{The number of faces of a simplicial convex polytope}, Adv. Math. \textbf{35}
+(1980), 236--238, \url{https://doi.org/10.1016/0001-8708(80)90050-X}.
+\bibitem{Repo} Y.~Shmalo, \emph{An upper bound theorem for dissections of convex polytopes: paper and code}, 2026,
+\url{https://github.com/yspennstate/dissection-upper-bound-theorem}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

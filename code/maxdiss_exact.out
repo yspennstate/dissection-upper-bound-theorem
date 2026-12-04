@@ -1,0 +1,15 @@
+7 cyclic max dissection 6 bound 9 simplices 21 conflicts 126 exact cover True pairwise disjoint True OK
+7 parab0 max dissection 8 bound 9 simplices 21 conflicts 118 exact cover True pairwise disjoint True OK
+7 parab1 max dissection 7 bound 9 simplices 21 conflicts 122 exact cover True pairwise disjoint True OK
+7 parab2 max dissection 8 bound 9 simplices 21 conflicts 118 exact cover True pairwise disjoint True OK
+7 parab3 max dissection 8 bound 9 simplices 21 conflicts 118 exact cover True pairwise disjoint True OK
+8 cyclic max dissection 10 bound 16 simplices 56 conflicts 928 exact cover True pairwise disjoint True OK
+8 parab0 max dissection 13 bound 16 simplices 56 conflicts 880 exact cover True pairwise disjoint True OK
+8 parab1 max dissection 12 bound 16 simplices 56 conflicts 882 exact cover True pairwise disjoint True OK
+8 parab2 max dissection 13 bound 16 simplices 56 conflicts 880 exact cover True pairwise disjoint True OK
+8 parab3 max dissection 13 bound 16 simplices 56 conflicts 892 exact cover True pairwise disjoint True OK
+9 cyclic max dissection 15 bound 25 simplices 126 conflicts 4770 exact cover True pairwise disjoint True OK
+9 parab0 max dissection 21 bound 25 simplices 126 conflicts 4490 exact cover True pairwise disjoint True OK
+9 parab1 max dissection 19 bound 25 simplices 126 conflicts 4510 exact cover True pairwise disjoint True OK
+9 parab2 max dissection 19 bound 25 simplices 126 conflicts 4550 exact cover True pairwise disjoint True OK
+9 parab3 max dissection 21 bound 25 simplices 126 conflicts 4530 exact cover True pairwise disjoint True OK
