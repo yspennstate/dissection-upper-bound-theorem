@@ -3,6 +3,8 @@
 Yitzchak Shmalo, Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
 Engineering, The Hebrew University of Jerusalem.
 
+Zenodo: https://doi.org/10.5281/zenodo.24805435
+
 Paper: `main.tex`, `main.pdf`. Scripts: `code/`.
 
 A dissection of a convex d-polytope is a set of d-simplices spanned by its vertices, with disjoint interiors, whose
